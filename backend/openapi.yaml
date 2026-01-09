@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: NASA Dashboard API
+  version: 1.0.0
+
+paths:
+  /api/neo:
+    get:
+      summary: Get Near Earth Objects for a given date
+      parameters:
+        - in: query
+          name: date
+          required: true
+          schema:
+            type: string
+            format: date
+          description: Date in YYYY-MM-DD format
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - date
+                  - objects
+                properties:
+                  date:
+                    type: string
+                    format: date
+                  objects:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/NeoObject"
+        "400":
+          description: Missing required date query parameter
+        "502":
+          description: Error calling NASA API
+
+components:
+  schemas:
+    NeoObject:
+      type: object
+      properties:
+        name:
+          type: string
+        size_meters:
+          type: number
+          nullable: true
+        miss_distance_km:
+          type: number
+          nullable: true
+        relative_velocity_kph:
+          type: number
+          nullable: true
